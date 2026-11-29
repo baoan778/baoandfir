@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/baoan778/baoandfir/security
+    about: 请走 Private vulnerability reporting，不要开公开 issue。

@@ -1,0 +1,221 @@
+{
+ "scannedAt": "2026-11-27",
+ "generatedBy": "tools/build-resources.mjs",
+ "wsl": {
+  "distribution": "MyLinux",
+  "available": true,
+  "arch": "x86_64",
+  "tools": {
+   "ewfmount": {
+    "present": true,
+    "path": "/usr/bin/ewfmount"
+   },
+   "ewfexport": {
+    "present": true,
+    "path": "/usr/bin/ewfexport"
+   },
+   "ewfinfo": {
+    "present": true,
+    "path": "/usr/bin/ewfinfo"
+   },
+   "ewfacquire": {
+    "present": true,
+    "path": "/usr/bin/ewfacquire"
+   },
+   "mmls": {
+    "present": true,
+    "path": "/usr/bin/mmls"
+   },
+   "fls": {
+    "present": true,
+    "path": "/usr/bin/fls"
+   },
+   "icat": {
+    "present": true,
+    "path": "/usr/bin/icat"
+   },
+   "fsstat": {
+    "present": true,
+    "path": "/usr/bin/fsstat"
+   },
+   "blkls": {
+    "present": true,
+    "path": "/usr/bin/blkls"
+   },
+   "photorec": {
+    "present": true,
+    "path": "/usr/bin/photorec"
+   },
+   "binwalk": {
+    "present": true,
+    "path": "/usr/bin/binwalk"
+   },
+   "foremost": {
+    "present": true,
+    "path": "/usr/bin/foremost"
+   },
+   "ntfs-3g": {
+    "present": true,
+    "path": "/usr/bin/ntfs-3g"
+   },
+   "ntfsfix": {
+    "present": true,
+    "path": "/usr/bin/ntfsfix"
+   },
+   "qemu-img": {
+    "present": true,
+    "path": "/usr/bin/qemu-img"
+   },
+   "sqlite3": {
+    "present": true,
+    "path": "/usr/bin/sqlite3"
+   },
+   "sqlcipher": {
+    "present": true,
+    "path": "/usr/bin/sqlcipher"
+   },
+   "exiftool": {
+    "present": true,
+    "path": "/usr/bin/exiftool"
+   },
+   "vol": {
+    "present": true,
+    "path": "/home/breakingbad/.local/bin/vol"
+   },
+   "adb": {
+    "present": false,
+    "path": ""
+   },
+   "apksigner": {
+    "present": false,
+    "path": ""
+   },
+   "aapt2": {
+    "present": false,
+    "path": ""
+   },
+   "jadx": {
+    "present": false,
+    "path": ""
+   },
+   "apktool": {
+    "present": false,
+    "path": ""
+   },
+   "apkid": {
+    "present": false,
+    "path": ""
+   },
+   "androguard": {
+    "present": false,
+    "path": ""
+   },
+   "frida": {
+    "present": false,
+    "path": ""
+   },
+   "tshark": {
+    "present": true,
+    "path": "/usr/bin/tshark"
+   },
+   "capinfos": {
+    "present": true,
+    "path": "/usr/bin/capinfos"
+   },
+   "tcpdump": {
+    "present": false,
+    "path": ""
+   },
+   "7z": {
+    "present": true,
+    "path": "/usr/bin/7z"
+   },
+   "john": {
+    "present": true,
+    "path": "/usr/local/bin/john"
+   },
+   "hashcat": {
+    "present": true,
+    "path": "/usr/bin/hashcat"
+   },
+   "rg": {
+    "present": true,
+    "path": "/usr/bin/rg"
+   },
+   "ffind": {
+    "present": false,
+    "path": ""
+   },
+   "reglookup": {
+    "present": false,
+    "path": ""
+   },
+   "hivexsh": {
+    "present": false,
+    "path": ""
+   },
+   "sha256sum": {
+    "present": false,
+    "path": ""
+   },
+   "md5sum": {
+    "present": false,
+    "path": ""
+   },
+   "sha1sum": {
+    "present": false,
+    "path": ""
+   },
+   "strings": {
+    "present": true,
+    "path": "/usr/bin/strings"
+   },
+   "cryptsetup": {
+    "present": true,
+    "path": "/usr/sbin/cryptsetup"
+   },
+   "losetup": {
+    "present": true,
+    "path": "/usr/sbin/losetup"
+   },
+   "mount": {
+    "present": true,
+    "path": "/usr/bin/mount"
+   },
+   "vgchange": {
+    "present": true,
+    "path": "/usr/sbin/vgchange"
+   },
+   "python3": {
+    "present": true,
+    "path": "/usr/bin/python3"
+   },
+   "pv": {
+    "present": true,
+    "path": "/usr/bin/pv"
+   }
+  }
+ },
+ "vmware": {
+  "id": "vmware",
+  "vmrun": "D:\\VMware-workstation-17\\vmrun.exe",
+  "installations": [
+   {
+    "vmrun": "D:\\VMware-workstation-17\\vmrun.exe",
+    "installPath": "D:/VMware-workstation-17"
+   }
+  ],
+  "verification": "resolver_config_only; no VM started or guest tools verified"
+ },
+ "commercial": {
+  "goldeneyesHomes": [
+   "D:/Forensics/Honglian/GoldenEyesV4",
+   "C:/Program Files/Honglian/GoldenEyesV4",
+   "C:/Program Files (x86)/Honglian/GoldenEyesV4"
+  ],
+  "goldeneyesAvailable": false,
+  "bootmagix": "",
+  "thunder": "",
+  "verification": "resolver_config_only; suite not launched"
+ }
+}

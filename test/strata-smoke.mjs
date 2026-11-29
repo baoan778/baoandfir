@@ -1,0 +1,10 @@
+import {hostRuntime} from './host-runtime.mjs';import {StrataAdapter} from './strata-adapter.mjs';
+import {randomUUID} from 'node:crypto';
+import {strataEndpoint,skip} from './preconditions.mjs';
+const ep=await strataEndpoint();if(!ep.available)skip('strata endpoint '+ep.baseURL+' 不可达（'+ep.reason+'）：需要本机已加载的 Strata 模型端点，跳过真实模型冒烟。');
+const adapter=new StrataAdapter({record:r=>console.log('REAL_MODEL_CALL',JSON.stringify(r))});const ctx=await hostRuntime();ctx.llm.registerAdapter(['strata'],adapter);
+ctx.on('agent/error',({error})=>console.log('ERROR',error.stack));
+const h=await ctx.agents.create({sessionId:'strata-smoke-'+randomUUID(),agentOptions:{provider:'strata',model:'swift-iq3_s',maxTokens:1024}});
+h.agent.followup({role:'user',id:randomUUID(),source:{kind:'user'},content:[{type:'text',text:'只回复 READY，不需要解释。'}]});await h.agent.whenIdle();
+const last=h.agent.session.snapshotEvents().filter(e=>e.type==='assistant/message').at(-1);console.log('MODEL_REPLY',JSON.stringify(last?.data.message.content));await h.dispose();
+if(!last)process.exitCode=1;

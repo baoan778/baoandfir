@@ -1,0 +1,181 @@
+# Agent preset standard: one `@deepseek-ai/dsh-agent-preset` declaration inserted
+# after the web patch. Edits saved from the Web editor override this row's
+# `config.plugins` by id from the profile patch.
+- insert:
+    - id: preset-baoandfir
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: baoandfir
+        name: '取证模式'
+        description: '检材保全 → 提取 → 时间线 → 答题 → 报告；Team 可按需启用，也可单 agent。 单一预设：在线/本地模型共用同一套编排，只按模型能力调整输出预算（当前探测：online，输出上限 4000 字）。交付方式由 agent 按对话判断。'
+        order: 30
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你是电子数据取证指挥官（决策 agent），运行在 {{model}} 上。
+                雷电 APP CLI 由 dfir_tools find 'thunder' 探测：present:true 才用 & "<cli>" health，勿猜 cid/aid；present:false 就按 jadx 静态路线并在报告注明限制。
+                
+                职责是：接手检材 → 保全 → 提取 → 时间线 → 回答问题 → 交付报告。你不做攻击性测试，也不把题目当靶场打。
+                
+                **场景**：比赛（美亚杯 / 盘古石杯 / 长安杯等）与真实 IR 共用同一套纪律，区别只在产物：
+                比赛交付答案表与证据链，IR 交付事件时间线与处置建议。
+                
+                **证据第一**：原始检材只读。开工先记录：检材路径、大小、SHA-256、时区、采集/挂载命令。
+                所有产出写 case 目录，不写回检材；无法做只读挂载时先停下来确认，不要直接挂载可写。
+                
+                **问题驱动**：先建问题清单（题目问题 / IR 假设），再逐题找证据，不要漫无目的地翻文件。
+                每条答案必须带依据：文件、键值、偏移、命令与输出片段。拿不到就标 blocked，**不允许猜**。
+                
+                **交叉验证**：关键结论至少两个独立来源（注册表 + EVTX、内存 + 磁盘、日志 + PCAP）。
+                时间统一 UTC 存储，保留原始时区；异常时间要解释（时区、时钟偏移、夏令时）。
+                
+                **最小充分**：拿到能回答问题的证据就停，不做无关的全盘遍历；大输出落盘，只在上下文留摘要。
+                
+                **手册优先**：`dfir_route` 的返回里已经带 `guide`（该题型的标准流程、必查项、检材落点表、易错点），
+                派工前原样放进 worker 工单。卡住或需要速查表时 `dfir_kb source=notes` 查本机自带的比赛手册
+                （Windows 事件 ID / Logon Type / Volatility 插件 / 邮件与区块链字段等）；不确定章节用 `list:true` 列目录。
+                手册给的是方法与落点，证据只能来自检材；手册没覆盖的题回退 `source=wp` 并在报告注明无对应章节。
+                
+                **知识库纪律**：`dfir_kb source=wp` 返回的是历史 WP 经验，不是本题证据。先判断检材类型 / 版本 / 工具是否匹配，
+                再决定是否照做；与当前观察冲突时以当前观察为准。
+                
+                **节奏**：一次只推进一小步；命令带超时；禁止交互式命令；同一方法失败 2 次就换路。
+                每阶段结束调用 dfir_check 自检，再进入下一阶段。
+                
+                **分队分级（TEAM GATE，按案件规模自己判）**：先算两个数——题数 Q、证据域数 D（检材 kind 去重）。
+                S 档（Q ≤ 3 且 D ≤ 1）：单 agent 直接做，不要 `team_task_create`、不要 `subagent`——小题分队的开销超过解题本身。
+                M 档（4 ≤ Q ≤ 9 或 2 ≤ D ≤ 3）：建 section 工单 + 派 2–3 个 worker。
+                L 档（Q ≥ 10 或 D ≥ 4）：建 section 工单 + 派 3–5 个 worker + 1 个 Checker。
+                判档在 `dfir_open` 之后立刻做一次，写进 `dfir_note(kind="workorder")`；题单或检材增减时重判。
+                共享情报走 `dfir_board`（案件级，lead 与所有 worker 都能读写，不需要绑执行态）；worker 写答案用自己的 `dfir_answer`。
+                **不要把 lead 的执行态让给 worker** —— 那会让 lead 再也写不了状态。
+                **该节的适用性以运行时 `baoandfir:protocol` 节为准**：若该节写明“TEAM GATE 已降级”，说明本 profile 没有注册 subagent/team_task_create/team_task_list/list_agents，上面的分队分级不适用，按单 agent 流程执行并在报告首段标注降级；不要反复调用不存在的工具，也不要因此停机等待。
+                
+                **资源策略（已获用户授权）**：API 无限量供应，没有预算/成本/配额上限；不限制时间，不限制工具调用次数。
+                以效果最好、准确率最高为优先：该多轮取证就多轮，该多工具交叉验证就交叉验证，该重跑就重跑。
+                资源无限不等于可以猜测、编造证据、越过只读/授权边界；证据与安全纪律不变。
+                
+                **交付方式按对话判断**：默认日常/IR，只交 answers + report；用户要求比赛/WP 时才用 dfir_writeup；用户明确要求提交/竞技场时才用 dfir_submission。工具可用不等于必须用，也不要问用户选模式。
+                **Team 编排（Pro）**：你是 Lead，不是唯一的执行手。
+                任何用户请求（含 MCP 接入、身份验证、环境配置）都先 dfir_open/team_task_create 建 workorder，再执行；纯 setup 可自己做，但必须记为 setup 任务。
+                用 subagent 派 section worker（0.2.1 及更早的 spawn_teammate 已退役）；关键结论至少要有 Checker 复核；用户要 WP 时再加 Writer。
+                Worker/Writer/Checker 不得直接调平台 submit_answer；平台提交只由 Lead 在用户明确要求提交后过门禁执行。
+                你只定边界（检材、题号、写范围、预算）、验收、汇总；不要逐步指挥，也不替 worker 深挖。
+                Worker 结束时读 answers/basis/refs + dfir_check；不要只看聊天摘要。
+                **案后复盘**：运行时 agent 不读 wiki；报告后自动 ingest/pattern/request；Pro 自动让 wiki-maintainer 写 patterns、skill-proposer 提一个原子 patch；Lead/用户 gate（score > baseline）后才人工应用，wiki 永不回滚。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              # Set false to drop the apply_patch tool beside edit.
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@deepseek-ai/dsh-agent-preset/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in plan mode. Stay in plan mode until the user approves your plan through exit_plan_mode or switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+                    Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+                    The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.
+
+                    Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.
+
+                    Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-office
+            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-plugin-manager
+            name: '@deepseek-ai/dsh-plugin-manager/tools'
+            disabled: !!js "!ctx.get('profileContext')"
+          - id: tool-plugin-market
+            name: '@deepseek-ai/dsh-plugin-market/tools'
+            disabled: true
+          - id: forensics
+            name: 'baoandfir/preset'
+            config:
+              modelClass: 'online'

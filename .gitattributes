@@ -1,0 +1,24 @@
+# 本仓库禁止一切换行转换与编码转换。
+#
+# 原因：FULL-MANIFEST.json 逐文件记录 sha256，verify-full.py 按字节校验。
+# 本机全局 .gitattributes 写着 `* text=auto eol=lf`，会让 git 在 add/checkout
+# 时重写换行符——229 个 CRLF 文件会被转成 LF，哈希全变，新 clone 上
+# `python verify-full.py` 必然报 `Hash mismatch`。仓库级属性优先于全局属性，
+# 所以这里用 `-text` 关掉全部转换，让 git 原样存字节。
+* -text
+
+# 明确二进制（双保险，且避免 diff 把二进制当文本）
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.pyc binary

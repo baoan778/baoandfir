@@ -1,0 +1,1335 @@
+{
+ "version": 2,
+ "scannedAt": "2026-11-27",
+ "host": "windows",
+ "note": "本文件由 tools/build-resources.mjs 按本机实际解析结果重新生成。文件存在不代表依赖、授权、CLI 或后端可用；probe 才记录实际启动结果。surface=wsl 的条目路径是 WSL 内路径，present 为生成时探测值。",
+ "tools": [
+  {
+   "id": "sevenzip",
+   "name": "7-Zip",
+   "path": "C:/Program Files/7-Zip/7z.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "archive",
+    "zip",
+    "7z",
+    "rar",
+    "解压",
+    "密码"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "i"
+   ],
+   "useCases": "archive / zip / 7z / rar / 解压",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "john",
+   "name": "John the Ripper",
+   "path": "C:/Users/Public/Tools/john/john-1.9.0-jumbo-1-win64/run/john.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "password",
+    "哈希",
+    "爆破",
+    "破解"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--list=build-info"
+   ],
+   "useCases": "口令审计 / 哈希破解 / 2john 提取",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "zip2john",
+   "name": "zip2john",
+   "path": "C:/Users/Public/Tools/john/john-1.9.0-jumbo-1-win64/run/zip2john.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "zip",
+    "archive",
+    "hash",
+    "提取"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "压缩包口令哈希提取",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "rar2john",
+   "name": "rar2john",
+   "path": "C:/Users/Public/Tools/john/john-1.9.0-jumbo-1-win64/run/rar2john.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "rar",
+    "archive",
+    "hash",
+    "提取"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "RAR 口令哈希提取",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "hashcat",
+   "name": "Hashcat",
+   "path": "C:/Users/Public/Tools/hashcat/dist/hashcat-7.1.2/hashcat.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "password",
+    "hash",
+    "GPU",
+    "掩码"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "GPU 掩码/字典破解",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "memprocfs",
+   "name": "MemProcFS",
+   "path": "C:/Users/Public/Tools/memprocfs/MemProcFS.exe",
+   "surface": "windows",
+   "mode": "gui",
+   "tags": [
+    "memory",
+    "内存",
+    "volatility"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "内存镜像内存虚拟盘 M:（GUI 能力）",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "vmrun",
+   "name": "VMware vmrun",
+   "path": "D:/VMware-workstation-17/vmrun.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "vmware",
+    "vm",
+    "仿真",
+    "启动"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "VM 启停/快照/guest 命令",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "jadx",
+   "name": "jadx",
+   "path": "C:/Users/Public/Tools/jadx/dist/bin/jadx.bat",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "app",
+    "安卓",
+    "反编译",
+    "dex"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "APK/DEX 反编译（雷电 APPAnalysis 的静态替代）",
+   "usageNote": "入口是 .bat 启动器：dfir_tools run 按策略拒绝脚本，用 find 取此路径后交给宿主 shell 执行。"
+  },
+  {
+   "id": "apktool",
+   "name": "Apktool",
+   "path": "C:/Users/Public/Tools/apktool/apktool.bat",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "安卓",
+    "资源",
+    "反编译"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "APK 资源与清单反编译",
+   "usageNote": "入口是 .bat 启动器：dfir_tools run 按策略拒绝脚本，用 find 取此路径后交给宿主 shell 执行。"
+  },
+  {
+   "id": "aapt2",
+   "name": "Android aapt2",
+   "path": "D:/ctftool/apps/android-sdk/build-tools/37.0/aapt2.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "安卓",
+    "清单",
+    "权限",
+    "badging"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "version"
+   ],
+   "useCases": "APK 清单/权限/组件/SDK 解析",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "java",
+   "name": "Java runtime",
+   "path": "C:/Program Files/Microsoft/jdk-21.0.12.101-hotspot/bin/java.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "java",
+    "jar",
+    "jdk"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "-version"
+   ],
+   "useCases": "运行 jar 工具（jadx/apktool/apksigner）",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "jadx-jar",
+   "name": "jadx (jar)",
+   "path": "C:/Users/Public/Tools/jadx/dist/lib/jadx-1.5.6-all.jar",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "反编译",
+    "jadx"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "直接 java -jar 调 jadx（绕开 .bat 启动器）",
+   "usageNote": "入口是 .jar：用 java -jar 调用（dfir_tools run 按策略拒绝解释器/脚本，用 find 取路径后交给宿主 shell）。"
+  },
+  {
+   "id": "apktool-jar",
+   "name": "Apktool (jar)",
+   "path": "C:/Users/Public/Tools/apktool/apktool_3.0.3.jar",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "资源",
+    "apktool"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "直接 java -jar 调 apktool",
+   "usageNote": "入口是 .jar：用 java -jar 调用（dfir_tools run 按策略拒绝解释器/脚本，用 find 取路径后交给宿主 shell）。"
+  },
+  {
+   "id": "apksigner",
+   "name": "ApkSigner",
+   "path": "D:/ctftool/apps/android-sdk/build-tools/37.0/lib/apksigner.jar",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "签名",
+    "证书",
+    "指纹"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "verify",
+    "--help"
+   ],
+   "useCases": "APK 签名方案与证书指纹",
+   "usageNote": "入口是 .jar：用 java -jar 调用（dfir_tools run 按策略拒绝解释器/脚本，用 find 取路径后交给宿主 shell）。"
+  },
+  {
+   "id": "adb",
+   "name": "Android Debug Bridge",
+   "path": "C:/Users/Public/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "adb",
+    "安卓",
+    "设备",
+    "手机"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "version"
+   ],
+   "useCases": "设备连接/取证包/动态分析前置",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "frida",
+   "name": "Frida",
+   "path": "C:/Users/Public/.local/bin/frida.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "frida",
+    "hook",
+    "动态",
+    "注入"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "运行时 Hook（需已授权设备与目标进程）",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "androguard",
+   "name": "Androguard",
+   "path": "C:/Users/Public/.local/bin/androguard.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "apk",
+    "安卓",
+    "静态",
+    "证书"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "APK 静态分析/证书/反编译（aapt2 缺位时的回退）",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "yara",
+   "name": "YARA",
+   "path": "C:/Users/Public/Tools/yara/yara64.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "yara",
+    "规则",
+    "匹配",
+    "恶意"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "规则扫描（IOC/家族匹配）",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "floss",
+   "name": "FLOSS",
+   "path": "C:/Users/Public/Tools/floss/floss.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "字符串",
+    "混淆",
+    "恶意",
+    "floss"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "-h"
+   ],
+   "useCases": "混淆字符串提取",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "upx",
+   "name": "UPX",
+   "path": "C:/Users/Public/Tools/upx/upx-5.2.1-win64/upx.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "upx",
+    "加壳",
+    "脱壳"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "--version"
+   ],
+   "useCases": "样本脱壳（-d）",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "diec",
+   "name": "Detect It Easy (diec)",
+   "path": "C:/Users/Public/Tools/die/die/diec.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "die",
+    "壳",
+    "编译器",
+    "识别"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "壳/编译器/文件类型识别",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "radare2",
+   "name": "radare2",
+   "path": "C:/Users/Public/Tools/radare2/dist/radare2-6.2.2-w64/bin/radare2.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "re",
+    "反汇编",
+    "静态"
+   ],
+   "present": true,
+   "verification": "help_or_version_executed",
+   "probeArgs": [
+    "-v"
+   ],
+   "useCases": "静态反汇编与二进制分析",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "pe-sieve",
+   "name": "PE-sieve",
+   "path": "C:/Users/Public/Tools/pe-sieve/pe-sieve64.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "pe",
+    "注入",
+    "内存",
+    "进程"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "进程内注入/挂钩模块扫描",
+   "usageNote": "参数以实际帮助/响应为准；产出落本案 artifacts。"
+  },
+  {
+   "id": "ghidra-headless",
+   "name": "Ghidra analyzeHeadless",
+   "path": "C:/Users/Public/Tools/ghidra/ghidra_12.1.3_PUBLIC/support/analyzeHeadless.bat",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "ghidra",
+    "反编译",
+    "re"
+   ],
+   "present": true,
+   "verification": "file_exists_only",
+   "useCases": "批量反编译（.bat 入口：run 拒跑，用 find 取路径）",
+   "usageNote": "入口是 .bat 启动器：dfir_tools run 按策略拒绝脚本，用 find 取此路径后交给宿主 shell 执行。"
+  },
+  {
+   "id": "tshark",
+   "name": "Wireshark tshark",
+   "path": "C:/Program Files/Wireshark/tshark.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "pcap",
+    "流量",
+    "network",
+    "wireshark"
+   ],
+   "present": true,
+   "verification": "version_or_help_executed",
+   "probeArgs": [
+    "-v"
+   ],
+   "useCases": "PCAP 解析 / 会话 / 导出对象",
+   "usageNote": "Wireshark 的安装器不改 PATH；本条目路径来自 probe 实测的命令。"
+  },
+  {
+   "id": "capinfos",
+   "name": "Wireshark capinfos",
+   "path": "C:/Program Files/Wireshark/capinfos.exe",
+   "surface": "windows",
+   "mode": "cli",
+   "tags": [
+    "pcap",
+    "流量",
+    "wireshark"
+   ],
+   "present": true,
+   "verification": "version_or_help_executed",
+   "probeArgs": [
+    "-h"
+   ],
+   "useCases": "PCAP 元信息 / 时间范围",
+   "usageNote": "Wireshark 的安装器不改 PATH；本条目路径来自 probe 实测的命令。"
+  },
+  {
+   "id": "wsl-ewfmount",
+   "name": "E01 挂载（libewf）（WSL MyLinux）",
+   "path": "/usr/bin/ewfmount",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "E01",
+    "镜像",
+    "挂载",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "E01 / 镜像 / 挂载",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-ewfexport",
+   "name": "E01 导出为 raw（WSL MyLinux）",
+   "path": "/usr/bin/ewfexport",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "E01",
+    "导出",
+    "raw",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "E01 / 导出 / raw",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-ewfinfo",
+   "name": "E01 元信息（WSL MyLinux）",
+   "path": "/usr/bin/ewfinfo",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "E01",
+    "元信息",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "E01 / 元信息",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-ewfacquire",
+   "name": "raw 转 E01（-u 免交互）（WSL MyLinux）",
+   "path": "/usr/bin/ewfacquire",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "E01",
+    "采集",
+    "封装",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "E01 / 采集 / 封装",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-mmls",
+   "name": "分区表分析（WSL MyLinux）",
+   "path": "/usr/bin/mmls",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "分区",
+    "mmls",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "分区 / mmls",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-fls",
+   "name": "文件/删除项列举（WSL MyLinux）",
+   "path": "/usr/bin/fls",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "文件",
+    "删除",
+    "TSK",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "文件 / 删除 / TSK",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-icat",
+   "name": "按 inode 提取（WSL MyLinux）",
+   "path": "/usr/bin/icat",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "提取",
+    "inode",
+    "TSK",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "提取 / inode / TSK",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-fsstat",
+   "name": "文件系统元数据（WSL MyLinux）",
+   "path": "/usr/bin/fsstat",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "文件系统",
+    "fsstat",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "文件系统 / fsstat",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-blkls",
+   "name": "未分配块导出（WSL MyLinux）",
+   "path": "/usr/bin/blkls",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "未分配",
+    "carving",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "未分配 / carving",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-photorec",
+   "name": "文件 carving（WSL MyLinux）",
+   "path": "/usr/bin/photorec",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "carving",
+    "恢复",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "carving / 恢复",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-binwalk",
+   "name": "固件/嵌入数据（WSL MyLinux）",
+   "path": "/usr/bin/binwalk",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "固件",
+    "binwalk",
+    "carving",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "固件 / binwalk / carving",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-foremost",
+   "name": "文件 carving（备选）（WSL MyLinux）",
+   "path": "/usr/bin/foremost",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "carving",
+    "恢复",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "carving / 恢复",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-ntfs-3g",
+   "name": "NTFS 只读挂载（WSL MyLinux）",
+   "path": "/usr/bin/ntfs-3g",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "ntfs",
+    "挂载",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "ntfs / 挂载",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-ntfsfix",
+   "name": "NTFS 状态修复（离线性）（WSL MyLinux）",
+   "path": "/usr/bin/ntfsfix",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "ntfs",
+    "修复",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "ntfs / 修复",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-qemu-img",
+   "name": "VMDK/VHDX/QCOW2 转 raw（WSL MyLinux）",
+   "path": "/usr/bin/qemu-img",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "qemu",
+    "镜像转换",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "qemu / 镜像转换",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-sqlite3",
+   "name": "SQLite 查询（WSL MyLinux）",
+   "path": "/usr/bin/sqlite3",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "sqlite",
+    "数据库",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "sqlite / 数据库",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-sqlcipher",
+   "name": "加密 SQLite 解密（WSL MyLinux）",
+   "path": "/usr/bin/sqlcipher",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "sqlcipher",
+    "加密",
+    "数据库",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "sqlcipher / 加密 / 数据库",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-exiftool",
+   "name": "多媒体/文档元数据（WSL MyLinux）",
+   "path": "/usr/bin/exiftool",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "exif",
+    "元数据",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "exif / 元数据",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-vol",
+   "name": "Volatility 3 内存分析（WSL MyLinux）",
+   "path": "/home/breakingbad/.local/bin/vol",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "memory",
+    "内存",
+    "volatility",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "memory / 内存 / volatility",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-adb",
+   "name": "Android 设备/备份（adb backup, adb shell）（WSL MyLinux）",
+   "path": "/home/breakingbad/.local/bin/adb",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "adb",
+    "mobile",
+    "备份",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / adb / mobile / 备份",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-apksigner",
+   "name": "APK 签名校验/逐签名信息（WSL MyLinux）",
+   "path": "/home/breakingbad/.local/bin/apksigner",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "apk",
+    "签名",
+    "apksigner",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / apk / 签名 / apksigner",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-aapt2",
+   "name": "APK manifest/badging 解析（WSL MyLinux）",
+   "path": "/usr/bin/aapt2",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "apk",
+    "manifest",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / apk / manifest",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-jadx",
+   "name": "APK/DEX 反编译为 Java（WSL MyLinux）",
+   "path": "/mnt/c/Users/Public/Tools/jadx/dist/bin/jadx",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "apk",
+    "反编译",
+    "jadx",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / apk / 反编译 / jadx",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-apktool",
+   "name": "APK 资源/manifest 反编译（WSL MyLinux）",
+   "path": "/usr/local/bin/apktool",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "apk",
+    "资源",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / apk / 资源",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-apkid",
+   "name": "APK 加固/打包器识别（开源）（WSL MyLinux）",
+   "path": "/usr/local/bin/apkid",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "apk",
+    "加固",
+    "识别",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / apk / 加固 / 识别",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-androguard",
+   "name": "Android 应用静态分析（开源 Python）（WSL MyLinux）",
+   "path": "/home/breakingbad/.local/bin/androguard",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "apk",
+    "静态",
+    "python",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / apk / 静态 / python",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-frida",
+   "name": "动态插桩（frida-ps/-U）（WSL MyLinux）",
+   "path": "/usr/local/bin/frida",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "android",
+    "frida",
+    "动态",
+    "hook",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "android / frida / 动态 / hook",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-tshark",
+   "name": "PCAP 解析（WSL MyLinux）",
+   "path": "/usr/bin/tshark",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "pcap",
+    "流量",
+    "network",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "pcap / 流量 / network",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-capinfos",
+   "name": "PCAP 元信息（WSL MyLinux）",
+   "path": "/usr/bin/capinfos",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "pcap",
+    "流量",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "pcap / 流量",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-tcpdump",
+   "name": "抓包/重放（WSL MyLinux）",
+   "path": "/usr/bin/tcpdump",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "pcap",
+    "抓包",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "pcap / 抓包",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-7z",
+   "name": "WSL 侧压缩包（WSL MyLinux）",
+   "path": "/usr/bin/7z",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "archive",
+    "解压",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "archive / 解压",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-john",
+   "name": "WSL 侧 john（WSL MyLinux）",
+   "path": "/usr/local/bin/john",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "password",
+    "破解",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "password / 破解",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-hashcat",
+   "name": "WSL 侧 hashcat（WSL MyLinux）",
+   "path": "/usr/bin/hashcat",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "password",
+    "破解",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "password / 破解",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-rg",
+   "name": "文本/日志检索（WSL MyLinux）",
+   "path": "/usr/bin/rg",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "文本",
+    "grep",
+    "检索",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "文本 / grep / 检索",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-ffind",
+   "name": "按路径查 inode（TSK）（WSL MyLinux）",
+   "path": "/usr/bin/ffind",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "tsk",
+    "inode",
+    "路径",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "tsk / inode / 路径",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-reglookup",
+   "name": "注册表 hive 遍历（WSL MyLinux）",
+   "path": "/usr/bin/reglookup",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "registry",
+    "注册表",
+    "run",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "registry / 注册表 / run",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-hivexsh",
+   "name": "注册表 hive 交互查询（WSL MyLinux）",
+   "path": "/usr/bin/hivexsh",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "registry",
+    "注册表",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "registry / 注册表",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-sha256sum",
+   "name": "SHA-256 校验（WSL MyLinux）",
+   "path": "/usr/bin/sha256sum",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "hash",
+    "sha256",
+    "哈希",
+    "校验",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "hash / sha256 / 哈希 / 校验",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-md5sum",
+   "name": "MD5 校验（WSL MyLinux）",
+   "path": "/usr/bin/md5sum",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "hash",
+    "md5",
+    "哈希",
+    "校验",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "hash / md5 / 哈希 / 校验",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-sha1sum",
+   "name": "SHA-1 校验（WSL MyLinux）",
+   "path": "/usr/bin/sha1sum",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "hash",
+    "sha1",
+    "哈希",
+    "校验",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "hash / sha1 / 哈希 / 校验",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-strings",
+   "name": "字符串提取（WSL MyLinux）",
+   "path": "/usr/bin/strings",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "strings",
+    "字符串",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "strings / 字符串",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-cryptsetup",
+   "name": "LUKS/BitLocker 只读打开（WSL MyLinux）",
+   "path": "/usr/sbin/cryptsetup",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "luks",
+    "bitlocker",
+    "加密",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "luks / bitlocker / 加密",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-losetup",
+   "name": "loop 设备（需 root）（WSL MyLinux）",
+   "path": "/usr/sbin/losetup",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "loop",
+    "挂载",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "loop / 挂载",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-mount",
+   "name": "只读挂载（需 root）（WSL MyLinux）",
+   "path": "/usr/bin/mount",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "挂载",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "挂载",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-vgchange",
+   "name": "LVM 只读激活（需 root）（WSL MyLinux）",
+   "path": "/usr/sbin/vgchange",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "lvm",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "lvm",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-python3",
+   "name": "脚本运行时（WSL MyLinux）",
+   "path": "/usr/bin/python3",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "python",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "python",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  },
+  {
+   "id": "wsl-pv",
+   "name": "管道进度/速率控制（WSL MyLinux）",
+   "path": "/usr/bin/pv",
+   "surface": "wsl",
+   "distro": "MyLinux",
+   "mode": "cli",
+   "tags": [
+    "管道",
+    "进度",
+    "wsl"
+   ],
+   "present": true,
+   "verification": "command_v_resolved",
+   "useCases": "管道 / 进度",
+   "usageNote": "WSL 内直接调用；loop/mount/vgchange/cryptsetup 需要 root（wsl.exe -d <distro> -u root）。"
+  }
+ ],
+ "fullInventory": "local-tool-files.json",
+ "environments": "local-environments.json"
+}

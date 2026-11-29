@@ -1,0 +1,57 @@
+{
+  "name": "baoandfir",
+  "version": "0.26.4",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "DFIR preset plugin for DeepSeek Harness: one preset, two model tiers, 27 dfir_* tools, evidence-first claims, provenance gates and a bundled competition handbook.",
+  "keywords": [
+    "dfir",
+    "forensics",
+    "digital-forensics",
+    "incident-response",
+    "deepseek-harness",
+    "dsh-plugin",
+    "evidence"
+  ],
+  "author": "baoan778",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./lib/preset-entry.js",
+  "exports": {
+    "./preset": "./lib/preset-entry.js",
+    "./package.json": "./package.json",
+    "./compaction": "./lib/lite-compaction.js"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "tools",
+    "docs",
+    "cordis.patch.yml",
+    "dsh-plugin.json",
+    "README.md",
+    "README.en.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "NOTICE.md",
+    "LICENSE",
+    "resources"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baoan778/baoandfir.git"
+  },
+  "homepage": "https://github.com/baoan778/baoandfir#readme",
+  "bugs": {
+    "url": "https://github.com/baoan778/baoandfir/issues"
+  }
+}

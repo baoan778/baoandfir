@@ -1,0 +1,57 @@
+name: Bug report
+description: 报告一个可复现的缺陷（安装、工具行为、证据门禁、UI）
+title: "[bug] "
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先跑 `node tools/run-tests.mjs` 与 `python -X utf8 verify-full.py`，
+        并把失败输出贴进来。不要粘贴真实案件检材内容。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: package.json 的 version / git commit
+      placeholder: "0.21.0 (6032637)"
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: DSH 宿主版本
+      placeholder: "0.2.2-rc.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响范围
+      options:
+        - 安装 / 加载（boot log、预设注册）
+        - 工具行为（dfir_*）
+        - 证据门禁 / provenance / verify
+        - UI 取证页签
+        - 构建 / 清单 / 测试
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 尽量给出最小步骤；涉及检材请用合成样本或描述结构
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为 / 实际行为
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关输出
+      description: boot log 片段、测试输出、工具返回（去掉案件数据）
+      render: text

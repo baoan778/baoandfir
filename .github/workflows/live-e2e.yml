@@ -1,0 +1,52 @@
+name: Live E2E (real evidence)
+
+# Runs the three real-evidence tests. NOT on GitHub-hosted runners: they need a
+# Windows machine with the evidence on disk and WSL2 + TSK available. Register a
+# self-hosted runner with the label `dfir-evidence` and the evidence paths in its
+# environment (or repository variables), then trigger this manually.
+on:
+  workflow_dispatch:
+    inputs:
+      evidence:
+        description: 检材绝对路径（留空用仓库变量 DFIR_LIVE_EVIDENCE）
+        required: false
+      questions:
+        description: 题单绝对路径（留空用仓库变量 DFIR_LIVE_QUESTIONS）
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  live-e2e:
+    runs-on: [self-hosted, windows, x64, dfir-evidence]
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify the checkout first
+        run: |
+          node validate.cjs
+          node tools/build-manifest.mjs --check
+          python -X utf8 verify-full.py
+
+      - name: Real evidence acceptance
+        shell: pwsh
+        env:
+          DFIR_LIVE_EVIDENCE: ${{ inputs.evidence || vars.DFIR_LIVE_EVIDENCE }}
+          DFIR_LIVE_QUESTIONS: ${{ inputs.questions || vars.DFIR_LIVE_QUESTIONS }}
+        run: node tools/live-e2e.mjs

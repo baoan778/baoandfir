@@ -1,0 +1,56 @@
+{
+  "apiVersion": "dsh-std/draft",
+  "kind": "bundle.preset",
+  "id": "local/baoandfir",
+  "name": "电子数据取证（单预设 / online-local 双档）",
+  "requires": {
+    "contracts": [
+      "agentPresets.register",
+      "dsh.bundle.patch"
+    ],
+    "packages": {},
+    "packagesNote": "No external plugin package is required. The forensics host plugin and skill provider ship inside this bundle."
+  },
+  "supports": {
+    "dsh": "^0.2.2-rc.5",
+    "presets": [
+      "baoandfir"
+    ],
+    "tools": [
+      "dfir_open",
+      "dfir_answer",
+      "dfir_note",
+      "dfir_check",
+      "dfir_report",
+      "dfir_triage",
+      "dfir_checkpoint",
+      "dfir_media",
+      "dfir_pcap",
+      "dfir_memory",
+      "dfir_sqlite",
+      "dfir_timeline",
+      "dfir_kb",
+      "dfir_route",
+      "dfir_mount",
+      "dfir_search",
+      "dfir_emulate",
+      "dfir_app",
+      "dfir_verify",
+      "dfir_writeup",
+      "dfir_submission",
+      "dfir_wiki",
+      "dfir_scope",
+      "dfir_source",
+      "dfir_tools",
+      "dfir_archive",
+      "dfir_board"
+    ],
+    "liteRuntime": "Requires rc.5 tools.guard, awaited tools/execute and tools/post-execute, BasicCompactionEngine subclass, and dynamic SystemPrompt.context. Not an OS sandbox."
+  },
+  "facets": {
+    "host": "./cordis.patch.yml"
+  },
+  "note": "Informational only. This harness does not read dsh-plugin.json; the live contract is package.json -> dsh.bundle.patch. Declared so a host can judge compatibility without executing code.",
+  "author": "baoan778",
+  "version": "0.26.4"
+}

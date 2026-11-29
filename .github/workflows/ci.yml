@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # The manifest pins byte-exact hashes; a shallow clone is enough.
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Show toolchain
+        run: |
+          node --version
+          python --version
+
+      - name: Derive preset (build.mjs)
+        run: node build.mjs
+
+      - name: Validate preset (validate.cjs)
+        run: node validate.cjs
+
+      - name: Manifest is current
+        run: node tools/build-manifest.mjs --check
+
+      - name: Versions agree
+        run: node tools/check-versions.mjs
+
+      - name: Verify every shipped file (sha256)
+        run: python -X utf8 verify-full.py
+
+      - name: Publish gate (no case data / third-party corpus / vendor text / credentials)
+        run: node tools/public-check.mjs
+
+      - name: Full test suite
+        run: node tools/run-tests.mjs
+        env:
+          # The suite skips WSL / real-evidence / Strata cases by design.
+          # A FAIL here is a real failure.
+          BAOANDFIR_TEST_TIMEOUT: '300000'

@@ -1,0 +1,104 @@
+# 这个仓库的 node_modules/ 必须入库：
+# FULL-MANIFEST.json 收录了它们（1035 个条目），verify-full.py 逐文件
+# 校验 sha256，一旦被忽略，全新 clone 上 `verify-full.py` 会直接报 missing。
+# 它们不是「随便装的依赖」，而是随包分发的固定组成（见 README「宿主依赖」一节）。
+#
+# kb/ 的来源语料（kb/corpus/**）不进仓库：Windows Defender 把其中
+# htb-misc/resources/cheatsheets/reverse-shells.md 判成
+# Backdoor:JS/WebShellz.E!MTB（ThreatID 2147943404）并删除或拒绝读取，
+# 一旦入库，新 clone 上 verify-full.py 必然失败。
+kb/corpus/
+
+# 语料归档与索引、商业产品 Skill 文本：不入库。
+#
+# kb/corpus.json.gz 与 kb/index.json 来自第三方 writeup（西电 Wiki / HTB /
+# CyberDefenders / SOC Lab），没有再分发授权；仓库只发布抓取与构建脚本，
+# 本机用 `node tools/kb-fetch.mjs && node tools/kb-build.mjs` 生成（见 kb/README.md）。
+#
+# skills/thunder-* 来自弘连 APPAnalysis 产品安装目录，属于厂商内容；本机装有
+# 产品时由 lib/skills.js 从产品目录动态加载（候选根见 lib/skill-roots.js，
+# 可用 BAOANDFIR_SKILL_DIRS 覆盖）。公开仓库不含这些文件。
+kb/corpus.json.gz
+kb/index.json
+skills/thunder-*/
+skills/THUNDER-SKILL-SOURCE.md
+
+# 自引用 junction（tools/vendor-host-deps.mjs 维护）：它指向包根，git 跟进去
+# 会无限递归（Windows 上报 Filename too long）。包内没有按裸名 import 自己的
+# 代码，所以排除它不影响任何构建或测试。
+node_modules/baoandfir/
+
+# 历史归档副本：0.15.0 旧快照，已逐文件确认无独有文件（ONLY-IN-build-ws = 0）。
+# 改名成 build-ws.ARCHIVE-0.15.0 保留在磁盘上只读参考，但不入库：它是 21 MB
+# 的重复源码，且 cordis.patch.yml/validate.cjs 已过期，入库只会被误当成最新。
+build-ws/
+build-ws.ARCHIVE-0.15.0/
+
+# 真实案件：检材与答案属于案件数据，绝不入库
+cases/
+*.E01
+*.e01
+*.raw
+*.dd
+*.mem
+*.pcap
+*.pcapng
+*.vmdk
+*.qcow2
+*.vhd
+*.vhdx
+
+# 但测试用的检材样本是随包资产（在 FULL-MANIFEST.json 里），必须入库
+!test/fixtures/**
+
+# 运行期产物：启动日志、临时脚本、损坏备份、原子写残留
+*.log
+baoandfir-boot.log
+tmp-*
+*.tmp-*
+*.corrupt-*
+
+# release/ 只保留 README.md 与 benchmark-fixture.json（都在 MANIFEST 里）。
+# 0.14.1–0.15.2 的历史日志已于 0.15.2+ 移出仓库，归档方式见 release/README.md；
+# 下面的反向例外因此收窄到这两个文件，其余 release/ 内容按 *.log 规则忽略。
+!release/README.md
+!release/benchmark-fixture.json
+
+# 手工备份
+*.pristine-*
+*.bak
+*.orig
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# agent team 运行期快照（非包内容）
+.agent-teams/
+
+# Python 缓存（verify-full.py / manage-update.py）
+__pycache__/
+*.pyc
+
+# 审查/构建期间的临时探针（本次审查产生，已清理）
+.manifest-paths.tmp
+
+# Agent worktree 根（DSH 的 .agents/worktrees/<id>）：里面是一份完整 checkout，
+# 且 .git 是指向主仓 .git/worktrees/<id> 的绝对路径文件，入库只会在别的机器上
+# 变成坏指针；18 MB 的重复源码也没有任何独有内容。
+.agents/
+
+# Agent 工作草稿（issue/spec/监控备份）：AGENTS.md 明确不入库，删掉不丢信息，
+# 真正的交付记录是 git 历史与审查报告 §10 台账。
+.scratch/
+
+# 实战现场记录（会话日志汇总、findings.jsonl）：是某一轮比赛的观测证据，
+# 保留在磁盘上供复盘引用，但不属于插件产物，不入库。
+优化记录-*/
+
+# 截图与临时产物
+.screenshots/

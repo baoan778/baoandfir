@@ -1,0 +1,45 @@
+PowerShell parsing broke because of the Chinese + quoting inside. Use single-quoted PS string for the bash command to avoid PS parsing issues. `wsl -e bash -lc '...'` — in PS single quotes, inner content is literal; but I need single quotes inside bash... Use double quotes inside bash where needed.
+
+Let me write a shell script file instead — cleaner. Write sh via `write` tool into artifacts/tools/scan.sh then run `wsl -e bash scan.sh`? bash needs /mnt path. Use relative: workdir + `wsl -e bash tools/scan.sh`? WSL cwd = /mnt/e/.../artifacts, so `bash tools/scan.sh` works.
+
+Let me do that.
+
+
+<name="write">
+<name="content" string="true">#!/bin/bash
+cd /mnt/e/baoandfir/cases/shizhan-20261129/artifacts || exit 1
+Y=extract/data/com.huodong.yanyu
+N=extract/data/com.netease.yunxin.meeting
+X=extract/data/com.xykj.yydhbmdt
+
+echo "=== 1) yanyu 等级线索 ==="
+grep -rao "等级[^\"]\{0,24\}" $Y 2>/dev/null | head -10
+grep -rao "grade[^,\"]\{0,20\}" $Y/shared_prefs 2>/dev/null | head -6
+grep -rao "miaolive[^\"]\{0,20\}" $Y/shared_prefs 2>/dev/null | head -3
+
+echo
+echo "=== 2) xykj 应用结构 ==="
+find $X -maxdepth 2 -type f -printf '%s %p\n' | sort -rn | head -8
+
+echo
+echo "=== 3) mmkv strings ==="
+strings -n 4 extract/data/com.csmountainaccount.easy/files/mmkv/mmkv.default | head -40
+
+echo
+echo "=== 4) netease setting info ==="
+head -c 1000 $N/files/android_setting_info_game198b3
+echo
+echo "--- gameScreenServer head ---"
+head -c 400 $N/files/gameScreenServer
+
+echo
+echo "=== 5) netease 9-11位数字 ==="
+grep -rao "[0-9]\{9,11\}" $N/shared_prefs $N/files 2>/dev/null | sort -u | head -20
+
+echo
+echo "=== 6) boxim 应用信息 ==="
+grep -rao "boxim[^\"]\{0,10\}" extract/data/com.boxim/files 2>/dev/null | head -5
+ls extract/data/com.boxim/files | head -20
+
+<name="file_path" string="true">E:\baoandfir\cases\shizhan-20261129\artifacts\tools\scan.sh
+

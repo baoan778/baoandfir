@@ -1,9 +1,9 @@
-# baoandfir · 电子数据取证预设（Lite v4.2 / 0.26.4）
+# baoandfir · 电子数据取证预设（Lite v4.2 / 0.26.6）
 
 > 把 DeepSeek Harness 变成一个**证据优先、可复核、可交付**的电子数据取证工作台。
 > 一个预设、两种模型档、27 个 `dfir_*` 工具、离线知识库与可回滚安装。
 
-[![version](https://img.shields.io/badge/version-0.26.4-0B7285?style=flat-square)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.26.6-0B7285?style=flat-square)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-2F9E44?style=flat-square)](LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A522-1C7ED6?style=flat-square)](https://nodejs.org)
 [![platform](https://img.shields.io/badge/platform-Windows%20%2B%20WSL2-7048E8?style=flat-square)](docs/install.md)

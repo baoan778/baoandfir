@@ -1,6 +1,6 @@
 {
   "name": "baoandfir",
-  "version": "0.26.4",
+  "version": "0.26.6",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -22,7 +22,8 @@
   "exports": {
     "./preset": "./lib/preset-entry.js",
     "./package.json": "./package.json",
-    "./compaction": "./lib/lite-compaction.js"
+    "./compaction": "./lib/lite-compaction.js",
+    "./output-guard": "./lib/output-guard.js"
   },
   "files": [
     "lib",

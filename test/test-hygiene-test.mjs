@@ -145,7 +145,12 @@ for (const file of files) {
   // Executable tests must be able to fail. Support modules and live-endpoint
   // harnesses are excluded above; everything else needs a real assertion.
   if (LIVE_HARNESSES.has(file)) continue;
-  const canFail = /\bassert\b|\bdeepEqual\(|\bprocess\.exitCode\s*=/.test(source);
+  // Recognise real assertions plus the `check(name, ok/*,*/)` + `failures`
+  // counter harness that several tests use (it exits non-zero on any FAIL, so it
+  // can fail; the detector must not flag it as assertion-free).
+  const hasAssert = /\bassert\b|\bdeepEqual\(|\bprocess\.exitCode\s*=/.test(source);
+  const hasCheckHarness = /\bcheck\(/.test(source) && /\bfailures\b/.test(source);
+  const canFail = hasAssert || hasCheckHarness;
   if (!canFail) silentOffenders.push(file);
 }
 assert.deepEqual(

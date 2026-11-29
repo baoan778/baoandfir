@@ -179,3 +179,10 @@
             name: 'baoandfir/preset'
             config:
               modelClass: 'online'
+
+# 输出协议守卫：assistant 输出出现伪工具调用标签 / thinking 泄漏时，
+# 把 finish 改写成可重试的 MALFORMED_RESPONSE，避免 turn 静默收尾。
+# 事故样本：test/fixtures/malformed-step55.txt（2026-11-29 session-83e10854 step 55）。
+- insert:
+    - id: output-guard
+      name: 'baoandfir/output-guard'

@@ -135,3 +135,9 @@ Lite v4 先按 dfir-lite-routing 区分场景：计算机/手机/服务器先火
 - 比赛检材有“毒点”（加密备份、未给密码的压缩包、被改过的镜像）——先记录，再决定是否绕。
 - 先下结论后验证（默认值幻觉）：任何“通常/应该”的断言先跑一条读取命令。
 - 时间压力靠心算：只引用 time-context 的采样值；超过 15 分钟没重采样就警告。
+
+## 10. 实战节奏（先落库 / 脚本规范）
+
+- **先落库再深挖**：每确认一题立即 `dfir_answer`（或写入答案台账），不要攒到收尾；长会话被门禁打断时不丢已得结论。
+- **答题顺序**：先用单点强证据题打底（短信 `mmssms.db`、`telecom/phone-account-registrar-state.xml`、`com.mobiletools.systemhelper` 拿号码/IMEI/IMSI），再做 App 内业务题，减少空转。
+- **脚本规范**：脚本只写 UTF-8 日志文件，控制台只打印 ASCII 摘要（如 `doneN`）；中文 `print` 在 Windows 控制台易触发编码崩溃（exit 1）；大输出用 `read`/`grep` 读日志，不整屏打印。

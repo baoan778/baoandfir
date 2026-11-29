@@ -28,7 +28,19 @@ const doc = yaml.load(text, { schema: SCHEMA });
 ok(Array.isArray(doc), 'top level must be a YAML array');
 
 const inserts = (doc || []).filter((e) => e && Array.isArray(e.insert));
-ok(inserts.length === 1, `expected 1 insert entry (the preset; UI was removed in 0.22.0), got ${inserts.length}`);
+// One mandatory preset insert. Bundle-local host plugins (e.g. the output-guard
+// stream middleware added in 0.26.5) are inserted as additional entries and are
+// allowed, but every extra insert must be bundle-scoped (baoandfir/*). The
+// profile UI row stays gone (asserted further below).
+const presetInserts = inserts.filter((e) => e.insert.some((r) => r && r.name === '@deepseek-ai/dsh-agent-preset'));
+ok(presetInserts.length === 1, `expected exactly 1 preset insert entry (@deepseek-ai/dsh-agent-preset; UI was removed in 0.22.0), got ${presetInserts.length}`);
+for (const e of inserts) {
+  if (presetInserts.includes(e)) continue;
+  for (const r of e.insert) {
+    ok(r && typeof r.name === 'string' && r.name.startsWith('baoandfir/'),
+      `extra insert row must be a bundle-local plugin (baoandfir/*), got ${JSON.stringify(r)}`);
+  }
+}
 
 const flatten = (list) =>
   list.flatMap((r) => [r, ...(r.group === true && Array.isArray(r.config) ? flatten(r.config) : [])]);

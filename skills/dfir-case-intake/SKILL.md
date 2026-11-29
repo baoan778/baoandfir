@@ -55,6 +55,20 @@ dfir_tools run toolId=wsl-fls  argv=["-o","<起始扇区>","<E01 绝对路径>"]
 - 题单一步导入：`dfir_scope action=import-questions path="<题单>" section="计算机取证"`，
   不需要占位题、不需要逐题 `scope question`。`dfir_scope action=intake path=...` 会先报板块菜单与题数。
 
+## 1.6 容器判定：`inspect` 报「no enumerable filesystem」≠ 没数据
+
+`dfir_source inspect` 对整卷报 `no enumerable filesystem` 时，先看它是不是**打包容器**而不是裸文件系统：手机 `/data` 常被打成一个 tar（成员如 `data/`、`user/0`、`user_de/0`、`media/0`、`system/`、`misc/`、`app/`）。先取成员索引/`file` 看一眼再决定按 tar/zip 处理，不要一上来就判“检材损坏”。
+
+固定 tar 提取配方（Windows MSYS tar，已实测）：
+
+```bash
+tar --force-local --wildcards -xf 'D:/检材/手机检材/data.dd' \
+  -C 'E:/baoandfir/cases/<案>/artifacts/extract' \
+  'data/*' 'user_de/0/*' 'media/0/Android/data/*'
+```
+
+三个坑一次避开：`--force-local`（否则 `D:` 被当远程主机）、路径用**正斜杠**（`-C` 用反斜杠会被转义）、`--wildcards`（否则前缀匹配报 `Not found in archive`）。`data/` 通常几百 MB，**一次全解**胜过逐包猜前缀。
+
 ## 2. 两套 case（不要混）
 
 | | 本地 case | 火眼 case |

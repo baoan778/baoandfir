@@ -80,7 +80,76 @@ adb pull /data/data/<pkg>/databases artifacts/app/db
 - 应用数据：`/data/data/<pkg>/databases/*.db`、`shared_prefs/*.xml`、`files/`、`cache/`；
   加密 DB 用 SQLCipher（见 `dfir-database-app` / `dfir-mobile`）。
 
-## 4. 与其他卡的分工
+**混合应用（WebView / 内嵌 H5）必须多查一层**：等级名、昵称、会员档位这类「服务端下发的名字」
+往往只在 WebView 的 HTTP 缓存里，DB 里只有数字 id（如 `login.type=4`、`from_level`）。
+
+| 落点 | 内容 | 怎么读 |
+| --- | --- | --- |
+| `system/notification_log.db`（表 `log`） | **通知挂出/收起的时间线**：`pkg` + `when_ms` + `event_type`（1=post，3=remove）。应用没留下会话记录时，这是「某时刻确实在用某应用」的旁证 | `select pkg,event_type,when_ms from log where pkg='<包名>' order by when_ms`；注意表里**没有通知正文**，只有时间与包名 |
+| `data/com.android.providers.telephony/databases/mmssms.db`（表 `sms`） | 短信正文（验证码/会议邀请/账单），常与上面的时间线互相印证 | `select date,address,body from sms order by date`，`date` 是毫秒时间戳 |
+| `app_webview/Default/HTTP Cache/Cache_Data/*_0` | 服务端接口响应体；**很多响应体是 gzip**（从字节 `1f 8b 08` 起），直接按 UTF-8 读是乱码 | 定位 `1f8b08` 起点后 zlib 解压，再按 UTF-8/GBK 双解码（见 §3.1） |
+| `app_webview/Default/Local Storage/leveldb/` | H5 的 localStorage / IndexedDB | LevelDB，简单键值可直接 strings |
+| `app_webview/Default/Service Worker/CacheStorage/` | PWA 资源与接口缓存 | 同 HTTP Cache |
+| 同目录下被缓存的 `*.js` / `*.css` | 前端把 id→名称的映射写死在 JS 里（`switch(level)` 之类） | grep `GetVipName`/`GetLevelName`/`Rank`/`Name:` |
+
+判定顺序：先用用户档案接口（`/userinfo/...?useridx=`）拿到 `level` / `grade` 的**数字**，
+再到缓存的前端 JS 里找 `(level)=>名称` 的映射表，两者相乘才是「等级名称」；
+不要拿 `grade` 的区间换算（那是 tier 1..6）当名称。
+
+**等级名称 ≠ 贵族名称**：同一份 JS 里常有两套表——`GetVipName(level)`（普通土豪/红色VIP/…/至尊皇冠）
+是**贵族/会员**名称，`getGuardRankName(level)` 是守护名称，都不是「用户等级名称」。
+用户等级名称往往是**服务端下发的动态阶梯**（实测某案：等级名「一无所有」在 `/data`、WebView 缓存、
+APK 的 `resources.arsc` 与 `classes*.dex` 里都搜不到，本地只有 `level=1` 这个数字）。
+遇到这种情况：先确认本地是否真的没有（按上表逐面搜一遍，并试 UTF-8 与 UTF-16LE 两种编码），
+没有就在答案里写明「名称需在线等级页/接口」，**不要**拿贵族表或 `LV n` 顶替。
+
+**Flutter 应用别只按 `*.db` 找库**：业务库常是无扩展名文件（如 `databases/app_database.db_manager`），
+`files/mmkv/*` 往往是广告/设备配置而不是业务数据。做法是按文件头扫一遍：
+
+```bash
+# 在应用目录下枚举所有 SQLite（含无扩展名），再列表看行数
+python3 - <<'PY'
+import os, sqlite3
+for dp,_,fs in os.walk('.'):
+    for f in fs:
+        p=os.path.join(dp,f)
+        try:
+            if os.path.getsize(p)<1024 or open(p,'rb').read(16)!=b'SQLite format 3\x00': continue
+            con=sqlite3.connect(f'file:{p}?mode=ro',uri=True)
+            tabs=[(r[0],con.execute(f'select count(*) from "{r[0]}"').fetchone()[0])
+                  for r in con.execute("select name from sqlite_master where type='table' and name not like 'sqlite_%'")]
+            con.close(); print(p, tabs[:6])
+        except Exception: pass
+PY
+```
+
+
+
+### 3.1 编码、缓存解压与「已安装清单」判定
+
+**中文乱码（UTF-8 被当 GBK 解）**：大量字段是 UTF-8 字节被按 GBK 读出（如“海卓懒人记账”会显示成“娴峰崜鎳掍汉璁拌处”）。统一修复后再下结论：
+
+```python
+def fix(s):
+    try: return s.encode('gbk').decode('utf-8')   # UTF-8 字节 -> 正确中文
+    except Exception: return s
+```
+
+**WebView 缓存正文常是 gzip**：`app_webview/.../HTTP Cache/Cache_Data/*_0` 的响应体常以 `1f 8b 08` 开头，需从该起点 zlib 解压后再 UTF-8/GBK 双解码，否则看不到 UserInfo / 等级 / 价目等关键 JSON：
+
+```python
+import zlib
+i = data.find(b'\x1f\x8b\x08')
+text = (zlib.decompress(data[i:], 16 + zlib.MAX_WBITS) if i >= 0 else data).decode('utf-8', 'replace')
+```
+
+**「已安装清单」用 `system/packages.xml`，不要用 `parse.db`**：判断“装了哪些 App / 有几款同类软件”时，`system/packages.xml` 的 `<package name=...>` 才是在装清单（实测某机 316 个包）。`data/com.android.fileexplorer/databases/parse.db` 的 `DIR_PARSE` 只是**文件管理器的“目录→App 归属猜测”**，含大量未安装应用（如 Yandex/MapQuest）；拿它当已装清单会数错、会误判。
+- App 身份优先读 APK 的 `AndroidManifest`/`resources.arsc` 的 `application label`（解包后按 UTF-16LE/UTF-8 取中文标签），比 `parse.db` 的中文名可靠（label 可能与目录名完全不同：如“记账小能手”的包名是 `com.csmountainaccount.easy`）。
+- **找不到某个包 ≠ 数据缺失**：先核对真实包名，再按 SQLite 文件头扫业务库；确认没有才写“检材内无该包数据 + 已查路径 + unblockCondition”，不写“不存在”。
+
+**字段语义先核对再答题**：会议类“会议号”有三层——`privateMeetingNum`（账号个人会议号，来自登录响应）、`meetingNum`/`roomUuid`（单场会议室号，每次不同）、预约会议号；basis 必须写明取自哪一层，别用单场号冒充个人号。页面“数值”（如 `LV 1`）≠“名称”（等级名称通常服务端下发，本地只有数字）。
+
+
 
 - APK 代码/运行时/脱壳/Frida → 本卡（Thunder）；纯 APK 逆向也可用 `apk-reverse` skill。
 - iOS 备份/手机镜像/微信 QQ 数据 → `dfir-mobile`。

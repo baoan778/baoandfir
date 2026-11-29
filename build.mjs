@@ -568,7 +568,18 @@ const PRESETS = [preset];
 // No profile-level UI row: the panel was removed in 0.22.0 (the plugin is used
 // inside a DSH session, there is no separate interface). Only the preset row is
 // emitted; the browser half and its Fetch routes no longer exist.
-const out = PRESETS.map((p) => p.trimEnd()).join('\n\n') + '\n';
+const out = PRESETS.map((p) => p.trimEnd()).join('\n\n') + '\n' +
+  // output-guard: bundle-local stream middleware, inserted as its own top-level
+  // block. Emitted here so the build reproduces the shipped patch (the guard
+  // below refuses to overwrite otherwise). Keep byte-identical to the verified
+  // artifact: blank line, the three comment lines, then the insert block.
+  '\n' +
+  '# 输出协议守卫：assistant 输出出现伪工具调用标签 / thinking 泄漏时，\n' +
+  '# 把 finish 改写成可重试的 MALFORMED_RESPONSE，避免 turn 静默收尾。\n' +
+  '# 事故样本：test/fixtures/malformed-step55.txt（2026-11-29 session-83e10854 step 55）。\n' +
+  '- insert:\n' +
+  '    - id: output-guard\n' +
+  "      name: 'baoandfir/output-guard'\n";
 
 // The generator reproduces the SHIPPED patch only when the host's
 // standard.patch.yml is byte-identical to the one this build was pinned to.

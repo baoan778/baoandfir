@@ -3,7 +3,7 @@
   "version": "0.26.6",
   "edition": "Lite v4.2 FULL",
   "host": "bundled DSH ToolRuntime/AgentLoop; Windows Node 24",
-  "at": "2026-11-29T13:18:35.989Z",
+  "at": "2026-11-30T05:21:44.105Z",
   "files": [
     {
       "path": "AGENTS.md",
@@ -222,8 +222,8 @@
     },
     {
       "path": "lib/lite-contract.js",
-      "bytes": 6247,
-      "sha256": "b24a3ed55d3473a9d15b7f8eb8023278aeb834788fb8a8c6b0e26e5bfcb597ad"
+      "bytes": 7352,
+      "sha256": "91938c9284c2705d9d4fa96f519a4931ccbb0184060b770fd3e89a7d1cc37173"
     },
     {
       "path": "lib/lite-experience.js",
@@ -232,8 +232,8 @@
     },
     {
       "path": "lib/lite-flow.js",
-      "bytes": 75343,
-      "sha256": "79cdc8148f5c517859510c7d89e14cfa6504aa9141413d9f611c1bf94b84495a"
+      "bytes": 82404,
+      "sha256": "0c9976af0efdb7760aaf1150a35233456c7049ff82c3fec9f91ac4122d8581f2"
     },
     {
       "path": "lib/lite-ges-contract.js",
@@ -252,8 +252,8 @@
     },
     {
       "path": "lib/lite-runtime.js",
-      "bytes": 135530,
-      "sha256": "a9dd663b919d4718ab9d25ff8d61ab69edeb187bca41db59fb5969d511457731"
+      "bytes": 137411,
+      "sha256": "c8c136dc1505d6416fe6e878139401d577f58151ba6aca15f26d66766c7881d4"
     },
     {
       "path": "lib/lite-scheduler.js",
@@ -282,8 +282,8 @@
     },
     {
       "path": "lib/mount.js",
-      "bytes": 22813,
-      "sha256": "f8f03dfef3a9f927c5ac39c9622051670b3709a059e35724e9fe2b73b1161a6b"
+      "bytes": 24188,
+      "sha256": "2e9bfe197311a37a88894977aff75703a4375bd83244bb4c4899f8a144bf3b31"
     },
     {
       "path": "lib/notes.js",
@@ -331,9 +331,14 @@
       "sha256": "4002061d67b1b40741c25a50cfed8d41fec551389d70c587371b686cd81b3f7a"
     },
     {
+      "path": "lib/recipes.js",
+      "bytes": 9560,
+      "sha256": "66348bd923827243e0f45fc309fcef744604ebe53251b93309551875dd101171"
+    },
+    {
       "path": "lib/report.js",
-      "bytes": 6467,
-      "sha256": "0201dcb249d169e86dfe47695bad68537d5242ad6cfc5fe2267a5bdc0494317b"
+      "bytes": 9231,
+      "sha256": "d53027fd78386a5be8ae35efec9356722005c7ab38fb268e3adaf325fa70fda0"
     },
     {
       "path": "lib/route.js",
@@ -382,8 +387,8 @@
     },
     {
       "path": "lib/tools.js",
-      "bytes": 169719,
-      "sha256": "046ec09cbdb631bddde9d3913a9876b61f757cce0a6cc7edb9a1c97ef0a36660"
+      "bytes": 170567,
+      "sha256": "1110a2e504b50b1c6160f7dc935db264f7db497949a2a75336c154bce2be77ee"
     },
     {
       "path": "lib/triage.js",
@@ -399,6 +404,11 @@
       "path": "lib/wiki.js",
       "bytes": 12187,
       "sha256": "90784841c7b390c427432da5bb5c43a6da138fb2315b50582111424e9c269718"
+    },
+    {
+      "path": "lib/wsl-stdin.js",
+      "bytes": 4711,
+      "sha256": "1b0d5a3d948c4a5d53401991503318ea1d6f728abdab8cdc976529e2353e959e"
     },
     {
       "path": "lib/wsl.js",
@@ -5757,13 +5767,13 @@
     },
     {
       "path": "skills/dfir-windows-host/SKILL.md",
-      "bytes": 6532,
-      "sha256": "522473eb09dcc76bb082d77acbc981e4f0f2dd913c0db6bdd24bf9cd15e0bca7"
+      "bytes": 9488,
+      "sha256": "bdf071f6553e2ace896b6a9f9a3915db773484088fa4ab7edd17ae691ea0314c"
     },
     {
       "path": "skills/dfir-wsl-mount/SKILL.md",
-      "bytes": 11783,
-      "sha256": "be37ca444942b9e1160991fb7a07f03281235f7b5cf8374ac83ee1e591df2ad2"
+      "bytes": 12874,
+      "sha256": "ee87d42b545d7313beb0f8a625ce0095f70261bf1f24c7600997e03cb794e6be"
     },
     {
       "path": "skills/shared/README.md",
@@ -5851,6 +5861,11 @@
       "sha256": "74a9eacb126576e1702f4b8f0f7ae65cc91ffcd035b015184cd8428e68343428"
     },
     {
+      "path": "test/budget-wall-test.mjs",
+      "bytes": 2374,
+      "sha256": "eee3f537e945f88c47512360d81ee4d792f239aa3c25a8dd8f87640121cac6cb"
+    },
+    {
       "path": "test/case-brief-test.mjs",
       "bytes": 4847,
       "sha256": "b7248c2fe66fa7e9dc56a6176ebf7bbacd064127f0df7fe57d1a708c3f6093b8"
@@ -5864,6 +5879,11 @@
       "path": "test/claims-test.mjs",
       "bytes": 1819,
       "sha256": "9f4bf800625abcc06c976bbe212bee73500867d09d287f35998d07f728b46850"
+    },
+    {
+      "path": "test/cluster-hint-test.mjs",
+      "bytes": 2346,
+      "sha256": "5d5fa92a0b40e9bd98c8c74969ad416fa6294e34de824cc841ff9287110396de"
     },
     {
       "path": "test/compaction-v41-test.mjs",
@@ -6011,6 +6031,11 @@
       "sha256": "0f0aed1c0dcbd8ba434a5af9fc97ad4de0e51aead00bb28cbd718900563365ff"
     },
     {
+      "path": "test/ledger-line-test.mjs",
+      "bytes": 3728,
+      "sha256": "7574163c7c5647322f36e71398a15c2565facc8af7116aa155fc1f5007b70a8e"
+    },
+    {
       "path": "test/lite-v4-test.mjs",
       "bytes": 12369,
       "sha256": "876494dde79c70862cf1082783cef9b35a1e1352d28a01f7e9b340c284e33332"
@@ -6069,6 +6094,11 @@
       "path": "test/mount-e2e-test.mjs",
       "bytes": 8880,
       "sha256": "94b4b8e74be66a9e4dce0e344cbbb539837d5e387bb7d4dd775796c621933978"
+    },
+    {
+      "path": "test/mount-gpt-partition-test.mjs",
+      "bytes": 5323,
+      "sha256": "dfc5a8509018417cec43c8c99f6ca197e7fd23a45876483440a8b9ef230ea8c5"
     },
     {
       "path": "test/mount-multipart-test.mjs",
@@ -6156,6 +6186,11 @@
       "sha256": "a92965d552efbb59f172dddc67897fb94efd20d5395a4c999ce4d2d57e86ed59"
     },
     {
+      "path": "test/recipes-test.mjs",
+      "bytes": 3365,
+      "sha256": "d340dd27e668af9bc3075179ed639df405c87ad3906e6e98f54ba1c55e96924c"
+    },
+    {
       "path": "test/register-stub.mjs",
       "bytes": 201,
       "sha256": "3e785d28374f7dd7397467382ad6ffb6a49b4e1b51bc688194b4d6b53c464408"
@@ -6184,6 +6219,11 @@
       "path": "test/scope-0150-test.mjs",
       "bytes": 5805,
       "sha256": "6f4471f3ee3d3053002e5a5e26562ebc90db07280c0e6f4fdb213ba1d3df5950"
+    },
+    {
+      "path": "test/settled-job-hint-test.mjs",
+      "bytes": 2515,
+      "sha256": "c51f9a8531f72ab66a44e3c7c051190a1e145fd050e31ec03c1d61a5cb09438a"
     },
     {
       "path": "test/skills-test.mjs",
@@ -6246,6 +6286,11 @@
       "sha256": "1ee00f100b7b6f5ba29780cc26ec69df834b6094c4309baa7aa4ad4ccda3bb70"
     },
     {
+      "path": "test/utf16-garble-test.mjs",
+      "bytes": 1545,
+      "sha256": "d93654936afc2aec34d7367e2259e0a10c7596b6d99df255209cbeeef4a6b948"
+    },
+    {
       "path": "test/vendor-skills-test.mjs",
       "bytes": 2750,
       "sha256": "8de40f2f7c86d714bec0346e4976dfcbf704b1a6a32d0cb3f1533899d6e44af7"
@@ -6259,6 +6304,11 @@
       "path": "test/workflow-0142-test.mjs",
       "bytes": 18662,
       "sha256": "f090fd85cc5c87bebb5ef5205d6d1d878216d4f600ba7955bd4dbe9575a70c72"
+    },
+    {
+      "path": "test/wsl-stdin-guard-test.mjs",
+      "bytes": 6871,
+      "sha256": "df6f88ecf1fcff819c48af953a3d7553f7b43826028915df3898d74da13a5cb1"
     },
     {
       "path": "tools/build-manifest.mjs",

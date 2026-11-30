@@ -20,6 +20,19 @@ dfir_tools run toolId=wsl-icat argv=["-o","<起始扇区>","<E01 绝对路径>",
 
 `-o` 收的是 **mmls 报的起始扇区**（本卷实测 `1187840` 是 Windows 系统盘），不是字节偏移。`fls -o 1187840 -r -p <E01> 42` 这种写法可以直接展开 `Users`。
 
+### 三种「看起来对、实测全废」的写法（2026-11-30 现场，各白丢 1–2 步）
+
+```text
+fls -f ntfs -o 673792 /mnt/d/检材/PC.E01 "Windows/System32/config"   ✗ 末位参数是 inode，不是路径
+                                                                      → 报 image "Windows/..." No such file
+$s=@'…'@; $s | wsl -e bash -s                                        ✗ stdin 带 BOM，首行变 ﻿set / ﻿E01=…
+                                                                      → 整段落空，命令仍回 success
+wsl -l -v                                                            ✗ UTF-16 输出，读回来是 NUL 乱码
+```
+
+- `fls` 只能按 **inode** 下钻：先 `fls -o <扇区> <E01>` 拿根目录 inode，再 `fls -o <扇区> <E01> <inode>`；要按**路径**定位用 `ifind -n "<路径>" -o <扇区> <E01>`，或者老老实实 `dfir_mount` 挂上。
+- WSL 一切命令走 `dfir_tools run`（内部写 UTF-8 临时 `.sh`，无 BOM、无 CRLF）。不要自己拼 here-string 管道，也不要自己 `wsl -l -v` 解析编码。
+
 为什么它排在 `dfir_mount` 前面（都是实测结论，不是偏好）：
 
 1. **自动挂载曾经只挂第一个能挂的分区**。Windows 镜像的第一个可挂分区常年是 `System Reserved`（几百 MB、没有证据），真正要读的系统卷在 `part-1187840`。跟着 `mountPoint` 走会一直读错卷，而 `dfir_source` 报的是 `TSK could not enumerate volume 2`，看起来像文件系统损坏。

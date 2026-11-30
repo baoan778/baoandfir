@@ -58,6 +58,32 @@ hive 文件在 `Windows/System32/config/`、`Users/<user>/NTUSER.DAT`：
 
 没有 Registry Explorer 时，用 Python `regipy`（若已装）或火眼注册表视图；每个键给 LastWrite。
 
+### 2.1 四个「一句话就能问，却满盘找」的落点
+
+比赛题高频，按下面顺序取，**一次命令打三个键**比逐题重开快得多：
+
+| 题面 | 第一落点（先试这个） | 拿不到时 |
+| --- | --- | --- |
+| 网卡 MAC | `SYSTEM\ControlSet00X\Control\Class\{4d36e972-e325-11ce-bfc1-08002be10318}\<000N>\NetworkAddress`（被驱动覆盖时才有值） | ② 同一检材里的 pcap：ARP / DHCP Request 的 chaddr、EAPOL 帧源地址，一帧就够；③ `wbem\Repository`（Win32_NetworkAdapter.MACAddress，慢）；④ 火眼网卡解析视图。**不要**用 `NetworkList`（那里只有 SSID） |
+| 系统内部版本号 | `SOFTWARE\Microsoft\Windows NT\CurrentVersion`：`CurrentBuild` + `UBR`（如 19045 + 3803 → 19045.3803）；`BuildLab`/`BuildLabEx` 带完整串 | `SYSTEM\...\Windows\Update\` 或 `winsxs` 目录名 |
+| 开机口令 | `SAM\Domains\Account\Users\<RID>\V` 的 hash + `SYSTEM\...\bootkey`（`JD`/`Skew1`/`GBG`/`Data`）→ hashcat `-m 1000`（NT）先跑 rockyou+规则 | ① `SOFTWARE\...\Winlogon` 的 `DefaultPassword`（明文，只有自动登录时才留）；② 自动登录脚本 `AutoAdminLogon`+`DefaultUserName` 指向的凭据文件；③ 空/无密码要看 `V` 的 LM/NT 是否全 0 |
+| 用户列表 / 最后登录 | `SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\<SID>\ProfileImagePath` | `SAM\...\Users\Names`；`Users/` 目录 mtime |
+
+取 hive 时别用 `icat` 拼路径：先 `fls -o <扇区> <E01>` 拿 `Windows` 的 inode，再逐级 `fls -o <扇区> <E01> <inode>`。取出来立刻核对大小（SAM 通常 64 KB–1 MB，SYSTEM 10–30 MB），**大小明显不对就是取残了**，换 `dfir_tools extract` 或 `icat` 重取——残 hive 解析会「成功」但字段缺一半。
+
+**读 hive 要定向，不要全量 grep。** `reglookup <hive> | grep` 在 76 MB 的 SOFTWARE 上是 2–5 分钟的分钟级动作（2026-11-30 实测：一次动作跑满 94 s 才出半截，改全量 dump 直接 900 s 超时），而且 CSV 全量进管道会把 I/O 打满：
+
+```text
+reglookup -p "/Microsoft/Windows NT/CurrentVersion" <SOFTWARE>    # 首选：只出子树，各版本通用，路径用正斜杠
+reglookup -p "/ControlSet001/Control/ComputerName" <SYSTEM>
+hivexget <SOFTWARE> 'Microsoft\Windows NT\CurrentVersion' CurrentBuild            # 单值最快
+printf 'cd \\Microsoft\\Windows NT\\CurrentVersion\nlsval\n' | hivexsh <SOFTWARE>  # hivexsh 的路径是反斜杠
+```
+
+**`hivexsh -c "…"` 在本机不存在**（实测 `hivexsh: invalid option -- 'c'`，该版本只有 `[-dfwu]`）；`ls` 不能带参数（`ls /` 报 `'ls' command should not be given arguments`）；`cd /Microsoft/...` 用正斜杠报 `subkey not found`。三条都踩过，直接用上面的 `reglookup -p` 最省事。
+
+先确认键名：离线 hive 里只有 `ControlSet001`，**没有 `CurrentControlSet`**（那是运行时的符号链接），写错就是空结果。
+
 ## 3. 事件日志（EVTX）
 
 ```powershell

@@ -1,5 +1,19 @@
 # 变更记录
 
+## [0.26.7] — 2026-11-30
+
+复盘收口（E01能力探测）：逐条核实 13 条缺陷与 5 项优化，其中把上轮"已修"实为无效的缺陷 3 真正修好。
+
+- **缺陷 3（here-string → `wsl -e bash -s` 的 BOM）真修复**：实测真因不是 `$OutputEncoding`，
+  而是控制台代码页 65001 让 PS 5.1 给原生命令 stdin 恒加 `EF BB BF`（默认 / UTF8nobom / ASCII
+  都一样，`chcp 936` 才没有），换编码器只是把两个 BOM 变成一个。改为在 bash 侧用 `sed` 剥
+  BOM+CR，注入片段不含双引号以穿过 PowerShell 原生参数转义；回归含端到端真管道复现。
+- **其余缺陷逐一核实并保留修复**：`dfir_mount` GPT/FUSE 分区枚举（真实 mmls 输出回归）、
+  `wsl -l -v` UTF-16 解码、预算墙一次拦截、后台任务落定未回读点名、语法模板注入
+  （`lib/recipes.js` 13 条带 `verifiedOn`）、取数面登记、账本口径 / 取数面报告。
+- **门禁**：build 逐字节复现 / validate / manifest 1289 files / verify-full pass /
+  tests PASS=79 SKIP=8 FAIL=0 / check-versions·public-check·doctor 全绿。
+
 ## [0.26.6] — 2026-11-29
 
 - **停滞计数口径修正**：`bumpStep` 从 `systemPrompt.context` 的 text 回调（每次上下文装配都跑，

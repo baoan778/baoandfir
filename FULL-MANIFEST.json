@@ -1,9 +1,9 @@
 {
   "package": "baoandfir",
-  "version": "0.26.6",
+  "version": "0.26.7",
   "edition": "Lite v4.2 FULL",
   "host": "bundled DSH ToolRuntime/AgentLoop; Windows Node 24",
-  "at": "2026-11-30T05:21:44.105Z",
+  "at": "2026-11-30T05:32:13.254Z",
   "files": [
     {
       "path": "AGENTS.md",
@@ -12,8 +12,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3299,
-      "sha256": "f05d5e8a963b9df703ec309e0876754d030c335d4cff70c1ed69126e48f4bf96"
+      "bytes": 4429,
+      "sha256": "f3fe9fc9c59890649914ed57757fb11bdad2471a5e86abb9f1e6d65afd47de37"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -37,8 +37,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5598,
-      "sha256": "87a71b78b19276d4dc37d5dde5427b7ee246378cf07bddfb4e02892222b4a6ee"
+      "bytes": 5599,
+      "sha256": "5133f7f9233b15a7f3555b96be516c87799479d4bb36e44419faedaccf916b26"
     },
     {
       "path": "SECURITY.md",
@@ -83,7 +83,7 @@
     {
       "path": "docs/install.md",
       "bytes": 29935,
-      "sha256": "55d79d8d006d715ed91166f16df272d4494d50a9fe8e39305c55406d6ba39a6a"
+      "sha256": "221441a49f25c7e5a40f7928c93cd4b52aad54a93df3ab95a62c4c61e390a3dc"
     },
     {
       "path": "docs/kb.md",
@@ -123,7 +123,7 @@
     {
       "path": "dsh-plugin.json",
       "bytes": 1615,
-      "sha256": "1f400f56e275ea7aa822d93cc2f8dc9b4aa113e415e1b065312c006514d55ebf"
+      "sha256": "e8d3824439bcc8c2ae956c66ec6cc5868a32728aa03ec19c7588353dd6e52c19"
     },
     {
       "path": "kb/README.md",
@@ -5593,7 +5593,7 @@
     {
       "path": "package.json",
       "bytes": 1400,
-      "sha256": "6577f3dd4f148dac18db0adb7cb404b183ce6aeb7de72326f4937f3a88fc0721"
+      "sha256": "6d46bef15998165ae809ad2bc42ae34ef86b0286376559babb37e886846c7e9b"
     },
     {
       "path": "resources/local-environments.json",

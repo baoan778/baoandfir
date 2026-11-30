@@ -52,5 +52,5 @@
   },
   "note": "Informational only. This harness does not read dsh-plugin.json; the live contract is package.json -> dsh.bundle.patch. Declared so a host can judge compatibility without executing code.",
   "author": "baoan778",
-  "version": "0.26.6"
+  "version": "0.26.7"
 }
